@@ -1,0 +1,116 @@
+This is answer sheet or follow-up sheet for Bandit Overthewire Natas websecurity challenges.
+
+
+L01
+Username: natas0
+Password: natas0
+we can find it on source page.
+
+L1 -> L2
+Username : natas1
+Password: 0nzCigAq7t2iALyvU9xcHlYN4MlkIwlq
+
+L2 -> L3
+Username : natas2
+Password : TguMNxKo1DSa1tujBLuZJnDUlCcUAPlI again on source page
+
+
+L3
+Username : natas3
+visiting site /file directory from getting hint's from source page
+# username:password
+alice:BYNdCesZqW
+bob:jw2ueICLvT
+charlie:G5vCxkVV3m
+natas3:3gqisGdR0pjm6tpkDKdIWO2hSvchLeYH
+eve:zo4mJWyNj2
+mallory:9urtcpzBmH
+we get this
+
+L4
+User: natas3
+For this we go to robots.txt -> /s3cr3t/ for us which give us
+
+natas4:QryZXc2e0zahULdHrtHxzyYkj59kUxLQ
+
+L5
+User natas4:
+Just add Referer: http://natas5.natas.labs.overthewire.org/ and will get the pass for L5. -> 0n35PkggAPm2zbEpOU802c0x0Msn1ToK
+
+L6
+User natas5:
+This was quite interesting one as you will need to look for Cookies section as this is over http means the transmission of the session is useless in this case so looking at cookies changing isLoggedin from 0 ->1 we get the password.
+Access granted. The password for natas6 is 0RoJwHdSKWFTYR5WuiAewauSuNaBXned
+
+L7
+User natas6:
+http://natas6.natas.labs.overthewire.org/includes/secret.inc
+we will get this from source code which also has php strings and reading both pages source thing we will get the secret. -> FOEIUWGHFEEUHOFUOIU
+
+after entering this we will get the password for next level bmg8SvU1LizuWjx3y7xkNERkHxGre0GS
+
+L8:
+User name : natas7
+nothing just home page and about page.
+
+So as from reading source code we can see that there is command injection vulnerability from /index.php?page=home
+
+and from this http://natas7.natas.labs.overthewire.org/index.php?page=/etc/natas_webpass/natas8 we get xcoXLmzMkoIP9D7hlgPlh9XD7OgLAe5Q
+
+L9
+Username : natas8
+
+so for this we again get a php code based snippet and <?
+
+$encodedSecret = "3d3d516343746d4d6d6c315669563362";
+
+function encodeSecret($secret) {
+    return bin2hex(strrev(base64_encode($secret)));
+}
+
+if(array_key_exists("submit", $_POST)) {
+    if(encodeSecret($_POST['secret']) == $encodedSecret) {
+    print "Access granted. The password for natas9 is <censored>";
+    } else {
+    print "Wrong secret";
+    }
+}
+?>
+
+<form method=post>
+Input secret: <input name=secret><br>
+<input type=submit name=submit>
+</form>
+
+when we decode encodedSecret we will get obfuscated but just reverse it and we will get the new secretcode as soon as we eneter it.
+We have the passwd -> ZE1ck82lmdGIoErlhQgWND6j2Wzz6b6t
+
+L10:
+
+Username : natas9
+
+so yeah from the again php code snippet it looks like command injection when we try with multiple payload bypass this was easy one.
+
+;ls,;cat dictionary.txt
+
+this machine grep -i ; cat /etc/natas_webpass/natas10 # dictionary.txt run this without argument so doing this we get password. t7I5VHvpa14sJTUGV0cbEsbYfFP2dmOu
+
+L11:
+
+Username : natas10
+
+so this level is just same we just have more filters now but looks like it still missing things.
+
+So As we can see, the characters ;, |, and & are filtered.
+
+a /etc/natas_webpass/natas11
+this will execute both cat and bypass.
+
+we will have the password.
+/etc/natas_webpass/natas11:UJdqkK1pTu6VLt9UHWAgRZz6sVUZ3lEk
+
+L12 :
+
+Username : natas11
+
+
